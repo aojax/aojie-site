@@ -32,4 +32,5 @@ pnpm-debug.log*
 _tmp_*.py
 _tmp_*.js
 _tmp_*.sh
+_tmp_*
 *.tmp
