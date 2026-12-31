@@ -1,0 +1,59 @@
+name: Build Check
+
+# 部署由 Cloudflare Pages 的 GitHub App 集成负责：
+#   push 到 main → Cloudflare 拉取仓库并构建 → 发布到 https://aojie.space
+# 本 workflow 只做构建校验（build check），不再执行部署。
+#
+# 变更说明（2026-12-31）：
+#   此前本文件用 `npx wrangler pages deploy` 做兜底部署，依赖仓库 Secrets 中的
+#   CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID。该步骤自 run #14 起持续失败
+#   （凭据鉴权问题，步骤日志需仓库管理员权限才能查看），而站点实际由 Cloudflare
+#   Pages 的 Git 集成自动发布。两条路径重复且互为噪音，故移除 wrangler 部署与
+#   upload-pages-artifact 步骤，只保留构建校验。
+#
+#   如需让本 workflow 也能触发部署，可改用 Cloudflare Pages 的 Deploy Hook
+#   （Settings → Environment variables and secrets → 新建 secret
+#   PAGES_DEPLOY_HOOK），无需 Cloudflare API Token，也不必再建 GitHub App。
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:  # 允许在 Actions 页面手动触发
+
+# 同一分支只保留最新一次运行，避免并发构建互相覆盖
+concurrency:
+  group: ci-build-main
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Summary
+        run: |
+          echo "### 构建通过 ✅" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "- 部署方式：Cloudflare Pages Git 集成（push 到 main 自动发布，无需 CI 凭据）" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Production: https://aojie.space" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Commit: \`${GITHUB_SHA}\`" >> "$GITHUB_STEP_SUMMARY"
