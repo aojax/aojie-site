@@ -157,7 +157,7 @@ cover: '/covers/shanggong-architect-graduation.png'
 
 根据培训工作安排，第二期"尚工"行动数字资产架构师（高级）能力提升培训——文化艺术行业定制班计划于 **10 月 24 日**在北京开班。
 
-> **系列**：第二期定制班已于 2026 年 12 月 20 日结业，致辞题目为《从看见到行动，从行动到共创》 → [第二期结业仪式全文与现场图片](/posts/shanggong-architect-graduation-2nd/)
+> **系列**：第二期定制班已于 2026 年 12 月 20 日结业，致辞题目为《从看见到行动，从行动到共创》 → [第二期结业仪式全文与现场图片](/posts/shanggong-architect-graduation-2nd/)；第二期致辞另单独成篇 → [《从看见到行动，从行动到共创》](/posts/from-seeing-to-acting-to-cocreation/)
 
 ---
 
