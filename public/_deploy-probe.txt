@@ -1,3 +1,0 @@
-deployed-by: ?
-purpose: verify which Cloudflare Pages build config publishes this site
-note: if this file is reachable, the deployment did NOT depend on actions/upload-pages-artifact
